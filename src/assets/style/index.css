@@ -1,0 +1,48 @@
+/* src/assets/styles/index.css - CSS 初始化文件 */
+/* 清除默认内外边距、统一盒模型 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 清除列表默认样式 */
+ul, ol, li {
+  list-style: none;
+}
+
+/* 清除链接默认样式 */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 统一表单元素样式 */
+input, button, textarea, select {
+  outline: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+}
+
+/* 统一body基础样式 */
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft Yahei", sans-serif;
+  font-size: 14px;
+  color: #333;
+  background-color: #fff;
+  -webkit-font-smoothing: antialiased; /* 字体抗锯齿 */
+}
+
+/* 清除浮动 */
+.clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* 解决图片默认间隙 */
+img {
+  display: block;
+  max-width: 100%;
+}

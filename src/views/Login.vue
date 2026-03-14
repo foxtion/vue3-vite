@@ -1,0 +1,174 @@
+<template>
+  <div class="login-page">
+    <div class="login-box">
+      <h2>用户登录</h2>
+
+      <!-- 登录表单 -->
+      <form @submit.prevent="handleLogin">
+        <div class="form-item">
+          <label>账号</label>
+          <input
+            v-model="form.username"
+            type="text"
+            placeholder="请输入账号"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-item">
+          <label>密码</label>
+          <input
+            v-model="form.password"
+            type="password"
+            placeholder="请输入密码"
+          />
+        </div>
+
+        <!-- 错误提示 -->
+        <div class="error-tip" v-if="errorMsg">{{ errorMsg }}</div>
+
+        <!-- 登录按钮 -->
+        <button type="submit" class="login-btn">登录</button>
+      </form>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { login } from '../api'
+
+const router = useRouter()
+
+// 表单数据
+const form = ref({
+  username: '',
+  password: ''
+})
+
+// 错误提示
+const errorMsg = ref('')
+
+// 登录提交
+// const handleLogin = () => {
+//   const { username, password } = form.value
+
+//   // 简单验证
+//   if (!username) {
+//     errorMsg.value = '请输入账号'
+//     return
+//   }
+//   if (!password) {
+//     errorMsg.value = '请输入密码'
+//     return
+//   }
+
+//   errorMsg.value = ''
+
+//   // 模拟登录成功（真实项目替换成接口请求）
+//   if (username === 'admin' && password === '123456') {
+//     alert('登录成功')
+//     // 跳转到首页
+//     router.push('/home')
+//   } else {
+//     errorMsg.value = '账号或密码错误'
+//   }
+// }
+const handleLogin = async () => {
+  // 简单校验
+  if (!form.value.username || !form.value.password) {
+    alert('请输入用户名和密码')
+    return
+  }
+
+  try {
+    // 调用登录接口
+    const res = await login(form.value)
+    // 登录成功：存储 Token 到本地
+    localStorage.setItem('token', res.token)
+    alert('登录成功！')
+    // 跳转到首页（路由名称需和你的路由配置一致）
+    router.push('/home')
+  } catch (error) {
+    console.error('登录失败：', error)
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+/* 页面整体样式 */
+.login-page {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f7fa;
+  /* 登录盒子 */
+.login-box {
+  width: 400px;
+  padding: 40px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* 表单项 */
+.form-item {
+  margin-bottom: 20px;
+}
+
+.form-item label {
+  display: block;
+  margin-bottom: 8px;
+  color: #666;
+}
+
+.form-item input {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.form-item input:focus {
+  border-color: #42b983;
+}
+
+/* 错误提示 */
+.error-tip {
+  color: #f56c6c;
+  font-size: 12px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* 登录按钮 */
+.login-btn {
+  width: 100%;
+  height: 44px;
+  background-color: #42b983;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.login-btn:hover {
+  opacity: 0.9;
+}
+}
+
+
+</style>
