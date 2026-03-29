@@ -7,7 +7,7 @@ import request from '@/utils/request'
  */
 export const login = (data) => {
   return request({
-    url: '/login', // 接口路径（拼接 baseURL 后为 http://127.0.0.1:5000/login）
+    url: '/login',
     method: 'post',
     data
   })
@@ -19,7 +19,7 @@ export const login = (data) => {
  */
 export const getUserInfo = () => {
   return request({
-    url: '/api/user/info',
+    url: '/user/info',
     method: 'get'
   })
 }

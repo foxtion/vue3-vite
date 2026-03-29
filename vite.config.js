@@ -3,47 +3,42 @@ import vue from '@vitejs/plugin-vue'
 import { resolve } from 'path'
 
 export default defineConfig({
-  // 插件配置
   plugins: [vue()],
 
-  // 路径别名配置
   resolve: {
     alias: {
-      // 将 @ 映射到 src 目录
       '@': resolve(__dirname, 'src'),
-      // 可以根据需要添加更多别名
       '@/components': resolve(__dirname, 'src/components'),
       '@/assets': resolve(__dirname, 'src/assets')
     }
   },
 
-  // 开发服务器配置
   server: {
-    // 允许局域网访问页面
-    host:'0.0.0.0',
-    // 端口号
+    host: '0.0.0.0',
     port: 3000,
-    // 自动打开浏览器
     open: true,
-    // 代理配置（解决开发环境跨域问题）
     proxy: {
       '/api': {
-        target: 'http://127.0.0.1:5000', // 后端服务地址
+        // target: 'http://127.0.0.1:5000', // 后端服务地址
+        target: 'https://315a6581.r12.cpolar.top', // 后端cpolar地址
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, '')
+        rewrite: (path) => path.replace(/^\/api/, ''),
+        secure: true // 必须开启，允许cpolar的https证书
       }
-    }
+    },
+    // 关键修复：允许你的cpolar域名
+    allowedHosts: [
+      '20d565da.r12.cpolar.top', // 你的前端cpolar地址
+      'localhost',
+      '127.0.0.1'
+    ],
+    cors: true
   },
 
-  // 构建配置
   build: {
-    // 输出目录
     outDir: 'dist',
-    // 静态资源存放目录
     assetsDir: 'assets',
-    // 是否生成 source map
     sourcemap: false,
-    // 构建时清空掉 console 和 debugger
     minify: 'terser',
     terserOptions: {
       compress: {
