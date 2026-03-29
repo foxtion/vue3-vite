@@ -62,6 +62,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { register } from '../api/register'
+import { ElLoading, ElMessage } from 'element-plus'
 const router = useRouter()
 
 // 表单数据
@@ -97,15 +98,28 @@ const handleRegister = async () => {
 
   errorMsg.value = ''
 
+  // 显示loading
+  const loading = ElLoading.service({
+    lock: true,
+    text: '注册中...',
+    spinner: 'el-icon-loading',
+    background: 'rgba(0, 0, 0, 0.7)'
+  })
+
   try {
     // 调用注册接口
     await register(form.value)
-    alert('注册成功，请登录！')
+    // 显示成功提示
+    ElMessage.success('注册成功，请登录！')
     // 跳转到登录页
     router.push('/login')
   } catch (error) {
     console.error('注册失败：', error)
-    errorMsg.value = error.message || '注册失败'
+    // 显示错误提示
+    ElMessage.error('注册失败，请检查输入')
+  } finally {
+    // 关闭loading
+    loading.close()
   }
 }
 </script>

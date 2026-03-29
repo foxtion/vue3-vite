@@ -45,6 +45,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { login } from '../api'
 import { useStore } from 'vuex'
+import { ElLoading, ElMessage } from 'element-plus'
 
 const router = useRouter()
 const store = useStore()
@@ -66,6 +67,14 @@ const handleLogin = async () => {
     return
   }
 
+  // 显示loading
+  const loading = ElLoading.service({
+    lock: true,
+    text: '登录中...',
+    spinner: 'el-icon-loading',
+    background: 'rgba(0, 0, 0, 0.7)'
+  })
+
   try {
     // 调用登录接口
     const res = await login(form.value)
@@ -75,8 +84,15 @@ const handleLogin = async () => {
     await store.dispatch('fetchUserInfo')
     // 跳转到首页（路由名称需和你的路由配置一致）
     router.push('/home')
+    // 显示成功提示
+    ElMessage.success(res.message)
   } catch (error) {
     console.error('登录失败：', error)
+    // 显示错误提示
+    ElMessage.error(res.message)
+  } finally {
+    // 关闭loading
+    loading.close()
   }
 }
 </script>

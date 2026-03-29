@@ -28,20 +28,38 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useStore } from 'vuex'
+import { ElLoading, ElMessage } from 'element-plus'
 
 const router = useRouter()
 const store = useStore()
 
 // 用户信息
 const userInfo = computed(() => store.state.userInfo)
-console.log(userInfo,'--------')
+
 // 退出登录
 const logout = () => {
-  if (confirm('确定退出登录？')) {
+  // 显示loading
+  const loading = ElLoading.service({
+    lock: true,
+    text: '退出登录中...',
+    spinner: 'el-icon-loading',
+    background: 'rgba(0, 0, 0, 0.7)'
+  })
+
+  try {
     // 清空登录状态
     localStorage.removeItem('token')
     // 跳回登录页
     router.push('/login')
+    // 显示成功提示
+    ElMessage.success('退出登录成功！')
+  } catch (error) {
+    console.error('退出登录失败：', error)
+    // 显示错误提示
+    ElMessage.error('退出登录失败')
+  } finally {
+    // 关闭loading
+    loading.close()
   }
 }
 </script>
