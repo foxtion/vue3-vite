@@ -6,7 +6,7 @@ const About = () => import('@/views/About.vue')
 const User = () => import('@/views/User.vue')
 const NotFound = () => import('@/views/NotFound.vue')
 const Login = () => import('@/views/Login.vue')
-
+const Register = () => import('@/views/Register.vue')
 // 2. 定义路由规则
 const routes = [
   // 重定向：默认打开页面跳转到首页
@@ -14,9 +14,13 @@ const routes = [
     path: '/',
     redirect: '/login'
   },
-  {
+{
     path: '/login',
     component: Login
+  },
+  {
+    path: '/register',
+    component: Register
   },
   {
     path: '/home',

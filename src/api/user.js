@@ -19,7 +19,7 @@ export const login = (data) => {
  */
 export const getUserInfo = () => {
   return request({
-    url: '/user/info',
+    url: '/getUserInfo',
     method: 'get'
   })
 }

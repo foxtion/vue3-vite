@@ -28,8 +28,14 @@
         <div class="error-tip" v-if="errorMsg">{{ errorMsg }}</div>
 
         <!-- 登录按钮 -->
-        <button type="submit" class="login-btn">登录</button>
+<button type="submit" class="login-btn">登录</button>
       </form>
+
+      <!-- 注册链接 -->
+      <div class="register-link">
+        <span>没有账号？</span>
+        <router-link to="/register">去注册</router-link>
+      </div>
     </div>
   </div>
 </template>
@@ -105,7 +111,9 @@ const handleLogin = async () => {
   align-items: center;
   justify-content: center;
   background-color: #f5f7fa;
-  /* 登录盒子 */
+}
+
+/* 登录盒子 */
 .login-box {
   width: 400px;
   padding: 40px;
@@ -168,7 +176,23 @@ const handleLogin = async () => {
 .login-btn:hover {
   opacity: 0.9;
 }
+
+/* 注册链接 */
+.register-link {
+  margin-top: 20px;
+  text-align: center;
+  color: #666;
 }
+
+.register-link a {
+  color: #409eff;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
 
 
 </style>

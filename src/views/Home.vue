@@ -3,8 +3,8 @@
     <!-- 顶部导航栏 -->
     <header class="header">
       <div class="logo">Vue3 后台首页</div>
-      <div class="user-info">
-        欢迎：{{ username }}
+<div class="user-info">
+        <!-- 欢迎：{{ userInfo.value.username || '管理员' }} -->
         <button @click="logout" class="logout-btn">退出登录</button>
       </div>
     </header>
@@ -25,14 +25,16 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { useStore } from 'vuex'
 
 const router = useRouter()
+const store = useStore()
 
-// 模拟用户名（真实项目从接口获取）
-const username = ref('管理员')
-
+// 用户信息
+const userInfo = computed(() => store.state.userInfo)
+console.log(userInfo,'--------')
 // 退出登录
 const logout = () => {
   if (confirm('确定退出登录？')) {

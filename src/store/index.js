@@ -1,5 +1,5 @@
-
-import { createStore } from 'vuex';
+import { createStore } from 'vuex'
+import { getUserInfo } from '@/api'
 
 // 创建一个新的 store 实例并应用其配置
  const store = createStore({
@@ -7,13 +7,22 @@ import { createStore } from 'vuex';
     return {
       // 状态数据
       count: 0,
-      need:'新的数据'
+      need:'新的数据',
+      userInfo: {
+        username: '',
+        email: '',
+        avatar: '',
+        role: ''
+      }
     };
   },
   mutations: {
     // 变更状态的方法
     increment(state) {
       state.count++;
+    },
+    setUserInfo(state, userInfo) {
+      state.userInfo = userInfo
     }
   },
   actions: {
@@ -21,6 +30,14 @@ import { createStore } from 'vuex';
     incrementIfOdd({ commit, state }, payload) {
       if ((state.count + payload) % 2 === 0) {
         commit('increment');
+      }
+    },
+    async fetchUserInfo({ commit }) {
+      try {
+        const res = await getUserInfo()
+        commit('setUserInfo', res.data || res)
+      } catch (error) {
+        console.error('获取用户信息失败：', error)
       }
     }
   },
