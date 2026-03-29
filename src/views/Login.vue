@@ -71,7 +71,6 @@ const handleLogin = async () => {
     const res = await login(form.value)
     // 登录成功：存储 Token 到本地
     localStorage.setItem('token', res.token)
-    alert('登录成功！')
     // 获取用户信息并存储到vuex
     await store.dispatch('fetchUserInfo')
     // 跳转到首页（路由名称需和你的路由配置一致）

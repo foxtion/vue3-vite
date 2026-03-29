@@ -44,7 +44,27 @@ import { getUserInfo } from '@/api'
   getters: {
     // 获取状态的方法，例如计算属性等
     evenOrOdd: state => state.count % 2 === 0 ? '偶数' : '奇数'
-  }
+  },
+  // 插件：用于持久化存储
+  plugins: [
+    // 持久化存储插件
+    store => {
+      // 初始化时从 localStorage 读取 state
+      if (localStorage.getItem('store')) {
+        store.replaceState(
+          Object.assign(
+            store.state,
+            JSON.parse(localStorage.getItem('store'))
+          )
+        )
+      }
+
+      // 监听 state 变化并保存到 localStorage
+      store.subscribe((mutation, state) => {
+        localStorage.setItem('store', JSON.stringify(state))
+      })
+    }
+  ]
 });
 
 export default store
