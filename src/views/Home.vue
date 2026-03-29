@@ -4,7 +4,7 @@
     <header class="header">
       <div class="logo">Vue3 后台首页</div>
 <div class="user-info">
-        <!-- 欢迎：{{ userInfo.value.username || '管理员' }} -->
+        欢迎：{{ userInfo.username || '' }}
         <button @click="logout" class="logout-btn">退出登录</button>
       </div>
     </header>

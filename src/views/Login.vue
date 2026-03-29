@@ -28,7 +28,7 @@
         <div class="error-tip" v-if="errorMsg">{{ errorMsg }}</div>
 
         <!-- 登录按钮 -->
-<button type="submit" class="login-btn">登录</button>
+        <button type="submit" class="login-btn">登录</button>
       </form>
 
       <!-- 注册链接 -->
@@ -44,8 +44,10 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { login } from '../api'
+import { useStore } from 'vuex'
 
 const router = useRouter()
+const store = useStore()
 
 // 表单数据
 const form = ref({
@@ -57,30 +59,6 @@ const form = ref({
 const errorMsg = ref('')
 
 // 登录提交
-// const handleLogin = () => {
-//   const { username, password } = form.value
-
-//   // 简单验证
-//   if (!username) {
-//     errorMsg.value = '请输入账号'
-//     return
-//   }
-//   if (!password) {
-//     errorMsg.value = '请输入密码'
-//     return
-//   }
-
-//   errorMsg.value = ''
-
-//   // 模拟登录成功（真实项目替换成接口请求）
-//   if (username === 'admin' && password === '123456') {
-//     alert('登录成功')
-//     // 跳转到首页
-//     router.push('/home')
-//   } else {
-//     errorMsg.value = '账号或密码错误'
-//   }
-// }
 const handleLogin = async () => {
   // 简单校验
   if (!form.value.username || !form.value.password) {
@@ -94,6 +72,8 @@ const handleLogin = async () => {
     // 登录成功：存储 Token 到本地
     localStorage.setItem('token', res.token)
     alert('登录成功！')
+    // 获取用户信息并存储到vuex
+    await store.dispatch('fetchUserInfo')
     // 跳转到首页（路由名称需和你的路由配置一致）
     router.push('/home')
   } catch (error) {
@@ -192,7 +172,4 @@ const handleLogin = async () => {
 .register-link a:hover {
   text-decoration: underline;
 }
-
-
-
 </style>
