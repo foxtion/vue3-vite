@@ -1,14 +1,5 @@
 <template>
   <div class="home-page">
-    <!-- 顶部导航栏 -->
-    <header class="header">
-      <div class="logo">Vue3 后台首页</div>
-<div class="user-info">
-        欢迎：{{ userInfo.username || '' }}
-        <button @click="logout" class="logout-btn">退出登录</button>
-      </div>
-    </header>
-
     <!-- 主体内容 -->
     <main class="container">
       <div class="card">

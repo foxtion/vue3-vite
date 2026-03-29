@@ -1,13 +1,23 @@
 <script setup>
-// import HelloWorld from './components/HelloWorld.vue'
+import Header from './components/Header.vue'
+import Footer from './components/Footer.vue'
 </script>
 
 <template>
- <router-view />
+  <div id="app">
+    <Header v-if="!$route.meta.hideHeader" />
+    <router-view />
+    <Footer v-if="!$route.meta.hideHeader" />
+  </div>
 </template>
 
 <style>
 @import './assets/style/index.css';
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 .logo {
   height: 6em;
   padding: 1.5em;

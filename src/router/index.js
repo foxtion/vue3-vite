@@ -7,24 +7,44 @@ const User = () => import('@/views/User.vue')
 const NotFound = () => import('@/views/NotFound.vue')
 const Login = () => import('@/views/Login.vue')
 const Register = () => import('@/views/Register.vue')
+const ModifyPassword = () => import('@/views/ModifyPassword.vue')
+const Profile = () => import('@/views/Profile.vue')
 // 2. 定义路由规则
 const routes = [
-  // 重定向：默认打开页面跳转到首页
+  // 重定向：默认打开页面跳转到首
       {
     path: '/',
     redirect: '/login'
   },
 {
     path: '/login',
-    component: Login
+    component: Login,
+    meta: { hideHeader: true, hideFooter: true }
   },
   {
     path: '/register',
-    component: Register
+    component: Register,
+    meta: { hideHeader: true, hideFooter: true }
   },
   {
     path: '/home',
     component: Home
+  },
+{
+    path: '/modify-password',
+    component: ModifyPassword,
+    meta: {
+      title: '修改密码',
+      requiresAuth: true
+    }
+  },
+  {
+    path: '/profile',
+    component: Profile,
+    meta: {
+      title: '个人信息',
+      requiresAuth: true
+    }
   },
   {
     path: '/:pathMatch(.*)*',
