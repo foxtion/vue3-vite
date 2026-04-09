@@ -1,13 +1,19 @@
 <script setup>
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import Header from './components/Header.vue'
 import Footer from './components/Footer.vue'
+
+const route = useRoute()
+const hideHeader = computed(() => route.meta?.hideHeader)
+const hideFooter = computed(() => route.meta?.hideFooter)
 </script>
 
 <template>
   <div id="app">
-    <Header v-if="!$route.meta.hideHeader" />
+    <Header v-if="!hideHeader" />
     <router-view />
-    <Footer v-if="!$route.meta.hideHeader" />
+    <Footer v-if="!hideFooter" />
   </div>
 </template>
 

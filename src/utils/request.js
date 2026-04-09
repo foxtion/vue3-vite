@@ -2,8 +2,8 @@ import axios from 'axios'
 
 // 创建 Axios 实例
 const service = axios.create({
-  // 从 Vite 环境变量读取接口前缀（确保 .env.development 配置正确）
-  baseURL: import.meta.env.VITE_API_BASE_URL,
+  // 使用空 baseURL，通过 Vite 代理转发请求（解决跨域问题）
+  baseURL: '',
   timeout: 10000, // 请求超时时间
   headers: {
     'Content-Type': 'application/json;charset=utf-8'
@@ -13,8 +13,8 @@ const service = axios.create({
 // 请求拦截器：仅非登录接口携带 Token
 service.interceptors.request.use(
   (config) => {
-    // 核心修复：登录接口（/login）不携带 Token，其他接口自动加 Token
-    if (config.url !== '/login') {
+    // 核心修复：登录接口（/api/login）不携带 Token，其他接口自动加 Token
+    if (config.url !== '/api/login') {
       const token = localStorage.getItem('token')
       if (token) {
         // 按后端要求格式设置 Token（Bearer + 空格 + Token）
@@ -48,7 +48,7 @@ service.interceptors.response.use(
     // 核心修复：区分不同接口的 401 错误
     if (error.response?.status === 401) {
       // 1. 登录接口的 401：仅提示账号/密码错误，不跳转、不删 Token
-      if (error.config.url === '/login') {
+      if (error.config.url === '/api/login') {
         alert(error.response.data?.message || '账号或密码错误，请重新输入')
       } 
       // 2. 其他接口的 401：Token 过期/无效，清除 Token 并跳转登录页

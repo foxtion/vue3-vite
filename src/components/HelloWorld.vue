@@ -6,7 +6,6 @@ defineProps({
   msg: String,
 })
 const count = ref(0)
-console.log(this,'this')
 
 const store = useStore();
 

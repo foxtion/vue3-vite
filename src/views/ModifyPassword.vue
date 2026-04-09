@@ -22,15 +22,17 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, reactive } from 'vue'
 import { ElMessage } from 'element-plus'
 
 const formRef = ref(null)
-const form = {
+
+// 使用 reactive 创建响应式表单对象
+const form = reactive({
   oldPassword: '',
   newPassword: '',
   confirmPassword: ''
-}
+})
 
 const rules = {
   oldPassword: [

@@ -7,7 +7,7 @@ import request from '@/utils/request'
  */
 export const register = (data) => {
   return request({
-    url: '/register',
+    url: '/api/register',
     method: 'post',
     data
   })

@@ -33,16 +33,31 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
+import { useStore } from 'vuex'
 import { ElMessage } from 'element-plus'
 
 const formRef = ref(null)
-const form = {
-  username: 'Admin',
-  email: 'admin@example.com',
-  phone: '123-456-7890',
+const store = useStore()
+
+// 从 Vuex 获取用户信息
+const userInfo = computed(() => store.state.userInfo)
+
+// 使用 reactive 创建响应式表单对象
+const form = reactive({
+  username: '',
+  email: '',
+  phone: '',
   avatar: ''
-}
+})
+
+// 初始化表单数据
+onMounted(() => {
+  form.username = userInfo.value.username || 'Admin'
+  form.email = userInfo.value.email || 'admin@example.com'
+  form.phone = userInfo.value.phone || '123-456-7890'
+  form.avatar = userInfo.value.avatar || ''
+})
 
 const rules = {
   email: [
@@ -71,7 +86,7 @@ const resetForm = () => {
   formRef.value.resetFields()
 }
 
-const handleAvatarSuccess = (res, file) => {
+const handleAvatarSuccess = (response, file) => {
   form.avatar = URL.createObjectURL(file.raw)
 }
 

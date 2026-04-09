@@ -11,12 +11,12 @@ const ModifyPassword = () => import('@/views/ModifyPassword.vue')
 const Profile = () => import('@/views/Profile.vue')
 // 2. 定义路由规则
 const routes = [
-  // 重定向：默认打开页面跳转到首
-      {
+  // 重定向：默认打开页面跳转到登录页
+  {
     path: '/',
     redirect: '/login'
   },
-{
+  {
     path: '/login',
     component: Login,
     meta: { hideHeader: true, hideFooter: true }
@@ -28,9 +28,12 @@ const routes = [
   },
   {
     path: '/home',
-    component: Home
+    component: Home,
+    meta: {
+      title: '首页'
+    }
   },
-{
+  {
     path: '/modify-password',
     component: ModifyPassword,
     meta: {
@@ -45,10 +48,6 @@ const routes = [
       title: '个人信息',
       requiresAuth: true
     }
-  },
-  {
-    path: '/:pathMatch(.*)*',
-    redirect: '/login'
   },
 
   // 关于页路由

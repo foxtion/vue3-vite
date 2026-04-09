@@ -89,7 +89,7 @@ const handleLogin = async () => {
   } catch (error) {
     console.error('登录失败：', error)
     // 显示错误提示
-    ElMessage.error(res.message)
+    ElMessage.error(error.message || '登录失败，请检查用户名和密码')
   } finally {
     // 关闭loading
     loading.close()
