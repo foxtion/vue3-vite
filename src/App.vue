@@ -1,20 +1,28 @@
 <script setup>
-import { computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import Header from './components/Header.vue'
 import Footer from './components/Footer.vue'
 
 const route = useRoute()
-const hideHeader = computed(() => route.meta?.hideHeader)
-const hideFooter = computed(() => route.meta?.hideFooter)
+const isMounted = ref(false)
+
+
+onMounted(() => {
+  isMounted.value = true
+})
 </script>
 
 <template>
-  <div id="app">
-    <Header v-if="!hideHeader" />
+ <div id="app">
+    <header class="header" :class="{ hidden: $route.path === '/login' || $route.path === '/register' }">
+    </header>
+
     <router-view />
-    <Footer v-if="!hideFooter" />
-  </div>
+
+    <footer class="footer" :class="{ hidden: $route.path === '/login' || $route.path === '/register' }">
+    </footer>
+    </div>
 </template>
 
 <style>

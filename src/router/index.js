@@ -16,16 +16,16 @@ const routes = [
     path: '/',
     redirect: '/login'
   },
-  {
-    path: '/login',
-    component: Login,
-    meta: { hideHeader: true, hideFooter: true }
-  },
-  {
-    path: '/register',
-    component: Register,
-    meta: { hideHeader: true, hideFooter: true }
-  },
+ {
+  path: '/login',
+  component: Login,
+  meta: { noLayout: true } // 统一用这个标记
+},
+{
+  path: '/register',
+  component: Register,
+  meta: { noLayout: true }
+},
   {
     path: '/home',
     component: Home,
